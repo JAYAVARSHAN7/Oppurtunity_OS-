@@ -1,6 +1,6 @@
 # OpportunityOS
 
-> A career operating system for students who want to turn opportunity discovery into real career progress.
+> An opportunity operating system for students, early-career and experienced job seekers, and independent professionals who want to turn opportunity discovery into meaningful progress.
 
 **Status:** Planned / pre-development · **Build kickoff:** 1 January 2027
 
@@ -10,7 +10,7 @@ Finding an internship is not the same as finding an internship you can actually 
 
 OpportunityOS is designed to solve that entire workflow: discover opportunities, check eligibility, understand the evidence, build relationships, track applications and learn the skills that are missing.
 
-The first version is intentionally small, reliable and built around structured data rather than trying to automate everything with an LLM.
+The first version is intentionally small, reliable and built around structured data rather than trying to automate everything with an LLM. Career Scout remains the primary MVP; Client Scout is a separate, optional business-development workflow for users exploring freelance work, portfolios, consulting and small paid projects.
 
 ## Product vision
 
@@ -31,6 +31,7 @@ An eligibility-first, evidence-grounded career platform that answers five questi
 | Talent Graph | A personal knowledge base of companies, public professional recruiting contacts, hiring signals, evidence and relationship history. |
 | Application Tracker | Records submitted applications, role, date, status and notes. A shortlisted opportunity is never automatically marked as applied. |
 | Follow-up Queue | Shows due follow-ups, prevents duplicate interactions, and suppresses closed, declined or opted-out contacts. |
+| Client Scout | Tracks prospective freelance clients, relevant public work, permission-aware outreach drafts, follow-ups, proposals, actual receipts and learning from outcomes. Separate from job applications. |
 | Career Intelligence | Extracts repeated skill requirements from saved postings, maps them to verified project evidence and proposes focused learning tasks. |
 | Application Studio | Later: generates evidence-grounded tailored résumé suggestions, outreach drafts and interview practice, with user review before any external communication. |
 
@@ -47,6 +48,25 @@ A company detail page should show:
 - Prioritized follow-up reminders and a personalized draft that the user can choose to send.
 
 This is a relationship system, not a bulk-email tool. No guessed addresses, automatic résumé sharing or unauthorized outreach.
+
+
+### Feature spotlight: Client Scout
+
+A separate business pipeline helps users discover and qualify potential customers, connect authentically, and learn which offers generate real demand. A personal portfolio website, small AI workflow automation, and training/workshops are example service categories, not validated market demand.
+
+**Workflow**
+
+1. Discover a potential client from authorized or public professional information; save the original source, date checked and a specific, evidenced fit or stated need. Do not confuse a research prospect with a qualified buyer.
+2. Record a connection request and acceptance as separate events. Create a personalized, reviewable pitch that opens with a relevant problem or discovery question and one low-friction next step. Do not pretend the prospect lacks a website or needs a service without verifying it.
+3. Attach private concept images, proposal drafts or a demo link where relevant. Mark mockups as concepts; never invent client work, endorsements, metrics or delivery promises.
+4. Track the actual outcome: research → connected → pitch sent → reply → discovery call → proposal → accepted/paid → delivered. Declined, dormant and opted-out contacts leave the active queue. Follow-up only on a real interaction with a user-reviewed draft.
+5. Track agreed price, actual payments, expenses, delivery hours and repeat business separately. An advertised budget or unaccepted quote is not revenue.
+
+**Interface**: private dashboard with Career and Client pipelines, searchable records, separate statuses, next-action dates, notes, source links, concept assets, follow-up queue and CSV export. A weekly report should show counts by stage, response and conversion rates with denominators, and realized income less actual expenses. A contact may interact in both pipelines but their career and business records must not be conflated.
+
+**First slice**: use five synthetic prospects with distinct stages to build database CRUD and test search, filtering, deduplication, follow-up dates, permission isolation, response logging and payment arithmetic. Keep actual names, addresses, messages, contact histories, proposals and client files in authenticated owner-scoped storage only. No private tracker links, real prospect data, credentials, unauthorized LinkedIn automation, or automatic mail in the public repository.
+
+**MVP boundary**: document this feature now, implement it incrementally after the core eligibility and application-tracker flows are understood. AI may help draft, summarize and suggest a next action later, but does not send outreach, infer interest, or manufacture evidence.
 
 ## User journey
 
@@ -89,6 +109,10 @@ The stack is proposed, not yet implemented. January begins with SQL, data modeli
 | applications | User-specific submission date and actual confirmed status |
 | interactions | User-owned outreach/reply records and next follow-up |
 | draft_messages | Reviewable proposed outreach, never a send authorization |
+| client_prospects | Owner-scoped contact or business, service category, public evidence, qualification, separate connection and pitch status |
+| client_interactions | Owner-scoped connection, pitch, reply, proposal, follow-up and outcome events linked to a prospect |
+| client_assets | Private references to concept mockups and approved proposals, with version and access rules |
+| client_payments / expenses | Actual received payments and incurred expenses, with currency, date, scope and source evidence; never confuse quotes with revenue |
 
 Relations: each company can have many job posts and contacts; each user owns applications and interactions. The application is linked to a posting. Use foreign keys and unique canonical posting identifiers; avoid duplicating employer or contact information.
 
@@ -114,7 +138,7 @@ Add search and filters, then write tests before expanding the database.
 | --- | --- | --- |
 | **January** | SQL-first core | Create a small jobs database, independent eligibility queries, add companies/contacts after learning JOIN and foreign keys, and add tests for missing or conflicting facts. |
 | **February** | Real backend | FastAPI CRUD and PostgreSQL, validation, error handling and integration tests. |
-| **March** | Usable web application | React interface, company detail, job search, Talent Graph, application tracker and follow-up queue. |
+| **March** | Usable web application | React interface, company detail, job search, Talent Graph, application tracker and follow-up queue; then optional synthetic Client Scout CRUD and dashboard. |
 | **April** | Evidence-grounded AI | Add structured extraction and skill-gap suggestions; evaluate against labeled examples; retain sources and uncertainty. |
 | **May** | Reliability | User-level access control, deduplication, audit trail, improved UI/UX, testing, deployment and feedback. |
 | **June** | Interview-ready flagship | Working demo with synthetic data, clear architecture, documented tradeoffs, and measured user feedback. |
@@ -128,7 +152,7 @@ Add search and filters, then write tests before expanding the database.
 - [ ] Record expected behavior for unknown work mode and test it.
 - [ ] Commit the smallest working change with a meaningful message.
 
-No API, dashboard, LLM integration or automatic mail sending is required on day one. Build understanding first.
+No API, dashboard, Client Scout implementation, LLM integration or automatic mail sending is required on day one. Build understanding first.
 
 ## Quality and safety principles
 
